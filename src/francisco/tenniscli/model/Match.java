@@ -17,6 +17,6 @@ public class Match {
 
     @Override
     public String toString() {
-        return "Match [Date: " + getDate() + ", Winner ID: " + winnerId + ", Result: " + result + "]";
+        return "Match [Date: " + date + ", Winner ID: " + winnerId + ", Result: " + result + "]";
     }
 }
