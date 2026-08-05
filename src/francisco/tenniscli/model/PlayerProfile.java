@@ -24,4 +24,10 @@ public class PlayerProfile {
     public String getWeight() {return weight;}
     public String getResidence() {return residence;}
     public String getCoach() {return coach;}
+
+    @Override
+    public String toString() {
+        return "Profile [Pro: " + turnedPro + ", Plays: " + plays + ", Height: " + height +
+                ", Weight: " + weight + ", Residence: " + residence + ", Coach: " + coach + "]";
+    }
 }
