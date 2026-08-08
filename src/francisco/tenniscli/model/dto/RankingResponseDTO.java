@@ -12,8 +12,6 @@ public class RankingResponseDTO {
      * Represents a single ranking entry containing a player's rank position and profile.
      */
     public static class RankingItemDTO {
-        public int id;
-        public int position;
         public PlayerDTO player;
     }
 
