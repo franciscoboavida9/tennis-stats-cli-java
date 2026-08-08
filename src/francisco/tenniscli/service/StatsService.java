@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import francisco.tenniscli.api.TennisApiClient;
 import francisco.tenniscli.model.Match;
 import francisco.tenniscli.model.Player;
+import francisco.tenniscli.model.dto.MatchResponseDTO;
 import francisco.tenniscli.model.dto.RankingResponseDTO;
 
 import java.io.IOException;
@@ -41,10 +42,9 @@ public class StatsService {
 
         for (int i = 0; i < dto.data.size(); i++) {
             RankingResponseDTO.RankingItemDTO item = dto.data.get(i);
-
             int id = item.player.id;
             String name = item.player.name;
-            String country = item.player.countryAcr;
+            String country = item.player.country;
 
             Player player = new Player(id, name, country);
             rankings.add(player);
@@ -65,10 +65,20 @@ public class StatsService {
         int player2Id = findPlayerIdByName(player2);
         String rawJson = apiClient.getH2H(player1Id, player2Id);
 
-        RankingResponseDTO dto = gson.fromJson(rawJson, RankingResponseDTO.class);
+        MatchResponseDTO dto = gson.fromJson(rawJson, MatchResponseDTO.class);
         if (dto == null || dto.data == null) return matches;
 
+        for (int i = 0; i < dto.data.size(); i++) {
+            MatchResponseDTO.MatchItemDTO item = dto.data.get(i);
+            int winnerId = item.winnerId;
+            String date = item.date;
+            String result = item.result;
+            String player1Name = item.player1.name;
+            String player2Name = item.player2.name;
 
+            Match match = new Match(winnerId, date, result, player1Name, player2Name);
+            matches.add(match);
+        }
 
         return matches;
     }

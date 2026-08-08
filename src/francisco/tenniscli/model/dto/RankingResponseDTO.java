@@ -1,5 +1,7 @@
 package francisco.tenniscli.model.dto;
 
+import com.google.gson.annotations.SerializedName;
+
 import java.util.List;
 
 /**
@@ -21,6 +23,7 @@ public class RankingResponseDTO {
     public static class PlayerDTO {
         public int id;
         public String name;
-        public String countryAcr;
+        @SerializedName("countryAcr")
+        public String country;
     }
 }
