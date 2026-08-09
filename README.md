@@ -7,19 +7,29 @@ a structured Java application using **Domain-Driven Design (DDD)**, **Separation
 
 ## Architecture
 
-- **Domain Layer (`model`)**
-    - `Player`, `PlayerProfile`, and `Match` classes strictly define and hold the data from the API.
-- **Integration Layer (`api`)**
-    - `TennisApiClient` uses native Java networking to securely connect to RapidAPI and fetch raw JSON strings.
-- **Business Layer (`service`)**
-    - // TODO: Build the logic to process data and calculate stats.
-- **Presentation (`Main`)**
-    - // TODO: Build the CLI menus and format the output.
+- **`model`**: Core application data structures and JSON DTOs for parsing the API response.
+- **`api`**: Handles raw HTTP communication and secure connection to RapidAPI.
+- **`service`**: Deserializes JSON, maps DTOs into clean domain models, and isolates API logic.
+- **`cli`**: Application entry point (`Main`) and command-line interface *(TODO)*.
+
+## Architecture Decisions
+During the development of the Business Layer, I made a few specific architectural choices to ensure the app is scalable and efficient:
+
+1. **Isolating API Changes (DTOs vs Models):**
+   Instead of polluting my core `Player` domain model with API-specific annotations (like `@SerializedName`), 
+I built separate DTOs. This ensures that if the external API changes its JSON structure in the future my core 
+application logic remains perfectly safe.
+2. **Strategic Caching (Memory Management):**
+   When fetching ATP Rankings, the `StatsService` caches the results in a `HashMap<String, Player>`. If the user
+searches for multiple players in one session, the app pulls them from memory in O(1) time, saving API calls. 
+However, I intentionally chose not to cache Head-to-Head searches to prevent the app from consuming unnecessary 
+RAM with thousands of possible player combinations.
 
 ## Tech Stack
 * **Language:** Java 21
 * **Networking:** Native `java.net.http.HttpClient` (No external libraries)
-* **Version Control:** Git CLI
+* **JSON Parsing:** Google Gson (External JAR)
+* **Version Control:** Git CLI (Feature Branch Workflow)
 * **API:** Tennis API via RapidAPI
 
 ## How to Run
