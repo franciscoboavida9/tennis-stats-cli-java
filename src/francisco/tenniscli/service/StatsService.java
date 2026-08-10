@@ -57,7 +57,7 @@ public class StatsService {
         return playerCache.get(playerName.toLowerCase());
     }
 
-    public int findPlayerIdByName (String playerName) throws IOException, InterruptedException {
+    private int findPlayerIdByName (String playerName) throws IOException, InterruptedException {
         Player p = getPlayerRanking(playerName);
         if (p == null) return -1;
 
