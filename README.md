@@ -41,16 +41,23 @@ RAM with thousands of possible player combinations.
 2. 👥 Clone the repo
    ```sh
    git clone https://github.com/franciscoboavida9/tennis-stats-cli-java.git
+   cd tennis-stats-cli-java
    ```
-3. 🔐 Set your API Key in your environment variables
+3. 📦 Download the Gson Library
+   ```sh
+   mkdir lib
+   curl -o lib/gson-2.10.1.jar https://repo1.maven.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
+   ```   
+
+4. 🔐 Set your API Key in your environment variables
    ```sh
    export TENNIS_API_KEY='ENTER_YOUR_API_KEY'
    ```
-4. ⚙️ Compile the Java source code
+5. ⚙️ Compile the Java source code
    ```sh
    javac -cp "lib/*" -d bin src/francisco/tenniscli/**/*.java
    ```
-5. ▶️ Run the CLI application
+6. ▶️ Run the CLI application
    ```sh
    java -cp "bin:lib/*" francisco.tenniscli.Main
    ```
