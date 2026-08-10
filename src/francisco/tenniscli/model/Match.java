@@ -1,27 +1,32 @@
 package francisco.tenniscli.model;
 
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+
 public class Match {
-    private final int winnerId;
     private final String date;
+    private final String winnerName;
     private final String result;
-    private String player1;
-    private String player2;
 
-
-    public Match (int winnerId, String date, String result, String player1, String player2) {
-        this.winnerId = winnerId;
+    public Match (String date, String winnerName, String result) {
         this.date = date;
+        this.winnerName = winnerName;
         this.result = result;
     }
 
-    public int getWinnerId() {return winnerId;}
     public String getDate() {return date;}
+    public String getWinnerName() {return winnerName;}
     public String getResult() {return result;}
-    public String getPlayer1() {return player1;}
-    public String getPlayer2() {return player2;}
 
     @Override
     public String toString() {
-        return "Match [Date: " + date + ", Winner ID: " + winnerId + ", Result: " + result + "]";
-    }
+        String cleanDate = this.date;
+        ZonedDateTime zdt = ZonedDateTime.parse(this.date);
+        cleanDate = zdt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+
+        // Format as a padded ASCII row
+        // %-10s = 10 chars left-aligned (Date)
+        // %-15s = 15 chars left-aligned (Winner)
+        // %-36s = 36 chars left-aligned (Result)
+        return String.format("| %-10s | %-15s | %-36s |", cleanDate, winnerName, result);    }
 }

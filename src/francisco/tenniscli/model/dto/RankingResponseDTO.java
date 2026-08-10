@@ -13,6 +13,8 @@ public class RankingResponseDTO {
      * Represents a single ranking entry containing a player's rank position and profile.
      */
     public static class RankingItemDTO {
+        @SerializedName("position")
+        public int rank;
         public PlayerDTO player;
     }
 

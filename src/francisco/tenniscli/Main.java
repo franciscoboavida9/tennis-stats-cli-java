@@ -62,12 +62,23 @@ public class Main {
         if (result == null) {
             System.out.println("Could not find data for '" + name + "'.");
         } else {
-            System.out.println("\n--- Data Found ---");
-
             if (result instanceof List<?> listResult) {
+                System.out.println("\nRecent matches:");
+
+                // Defined table borders based on column widths (10, 15, 36)
+                String border = "+------------+---------------+--------------------------------------+";
+                String headerBorder = "+============+===============+======================================+";
+                String headerRow = String.format("| %-10s | %-15s | %-36s |", "Date", "Winner", "Result");
+
+                System.out.println(border);
+                System.out.println(headerRow);
+                System.out.println(headerBorder);
+
                 for (Object item : listResult) {
                     System.out.println(item);
                 }
+
+                System.out.println(border);
             } else {
                 System.out.println(result);
             }
@@ -103,10 +114,10 @@ public class Main {
     }
 
     private static void searchH2H(StatsService service) {
-        System.out.print("Enter player1 name: ");
+        System.out.print("Enter Player1 name: ");
         String name1 = scanner.nextLine().trim();
 
-        System.out.print("Enter player2 name: ");
+        System.out.print("Enter Player2 name: ");
         String name2 = scanner.nextLine().trim();
 
         try {

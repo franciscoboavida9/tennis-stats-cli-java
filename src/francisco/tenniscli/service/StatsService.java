@@ -41,11 +41,12 @@ public class StatsService {
 
         for (int i = 0; i < dto.data.size(); i++) {
             RankingResponseDTO.RankingItemDTO item = dto.data.get(i);
+            int rank = item.rank;
             int id = item.player.id;
             String name = item.player.name;
             String country = item.player.country;
 
-            Player player = new Player(id, name, country);
+            Player player = new Player(id, rank, name, country);
             playerCache.put(player.getName().toLowerCase(), player);
         }
     }
@@ -87,13 +88,15 @@ public class StatsService {
 
         for (int i = 0; i < dto.data.size(); i++) {
             MatchResponseDTO.MatchItemDTO item = dto.data.get(i);
-            int winnerId = item.winnerId;
-            String date = item.date;
-            String result = item.result;
-            String player1Name = item.player1.name;
-            String player2Name = item.player2.name;
+            String date = (item.date != null) ? item.date : "No Date";
+            String result = (item.result != null) ? item.result : "No Result";
 
-            Match match = new Match(winnerId, date, result, player1Name, player2Name);
+            String winnerName = "Unknown Player";
+            if (item.player1 != null && item.player1.name != null) {
+                winnerName = item.player1.name;
+            }
+
+            Match match = new Match(date, winnerName, result);
             matches.add(match);
         }
 

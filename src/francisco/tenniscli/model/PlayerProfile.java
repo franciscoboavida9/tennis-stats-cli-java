@@ -33,8 +33,8 @@ public class PlayerProfile {
 
     @Override
     public String toString() {
-        return "Profile [Name: " + name + ", Country: " + country +
-                ", Pro: " + turnedPro + ", Plays: " + plays + ", Height: " + height +
-                ", Weight: " + weight + ", Residence: " + residence + ", Coach: " + coach + "]";
+        return "| Name: " + name + " | Country: " + country +  " | " +
+                "\n| Turned Pro: " + turnedPro + " | Plays: " + plays +  " | " + "\n| Height: " + height +
+                " | Weight: " + weight + " | " + "\n| Residence: " + residence + " | Coach: " + coach + " | ";
     }
 }
