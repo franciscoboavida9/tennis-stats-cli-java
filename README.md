@@ -36,28 +36,60 @@ RAM with thousands of possible player combinations.
 * 🔀 **Version Control:** Git CLI (Feature Branch Workflow)
 * 📡 **API:** Tennis API via RapidAPI
 
+---
+
+## 📋 Prerequisites
+
+Before running this application, make sure you have the following installed on your machine:
+
+1. **Java Development Kit (JDK 21 or higher)**
+    - Verify installation by running `javac -version` in your terminal.
+    - If not installed, download JDK 21 from [Adoptium (Eclipse Temurin)](https://adoptium.net/temurin/releases/?version=21) or [Oracle JDK 21](https://www.oracle.com/java/technologies/downloads/#java21).
+2. **Git (Optional)**
+    - Used to clone the repository. If you don't have Git, you can download the project as a `.zip` file directly from GitHub.
+
+---
+
 ##  🚀 How to Run
-1. 🔑 Get a free API Key at https://rapidapi.com
+1. 🔑 Get a free API Key at [https://rapidapi.com](https://rapidapi.com)
 2. 👥 Clone the repo
-   ```sh
+   ```bash
    git clone https://github.com/franciscoboavida9/tennis-stats-cli-java.git
    cd tennis-stats-cli-java
    ```
 3. 📦 Download the Gson Library
-   ```sh
+   ```bash
    mkdir lib
    curl -o lib/gson-2.10.1.jar https://repo1.maven.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
    ```   
-
 4. 🔐 Set your API Key in your environment variables
-   ```sh
-   export TENNIS_API_KEY='ENTER_YOUR_API_KEY'
-   ```
+    * **Mac / Linux:**
+      ```bash
+      export TENNIS_KEY="ENTER_YOUR_API_KEY"
+      ```
+    * **Windows (Command Prompt):**
+      ```cmd
+      set TENNIS_KEY="ENTER_YOUR_API_KEY"
+      ```
+    * **Windows (PowerShell):**
+      ```powershell
+      $env:TENNIS_KEY="ENTER_YOUR_API_KEY"
+      ```
 5. ⚙️ Compile the Java source code
-   ```sh
-   javac -cp "lib/*" -d bin src/francisco/tenniscli/**/*.java
-   ```
+* **Mac / Linux / Windows CMD:**
+  ```bash
+  javac -cp "lib/*" -d bin src/francisco/tenniscli/*.java src/francisco/tenniscli/*/*.java
+  ```
+* **Windows (PowerShell):**
+  ```powershell
+  javac -cp "lib/*" -d bin (Get-ChildItem -Recurse -Filter *.java).FullName
+  ```
 6. ▶️ Run the CLI application
-   ```sh
-   java -cp "bin:lib/*" francisco.tenniscli.Main
-   ```
+* **Mac / Linux:**
+  ```bash
+  java -cp "bin:lib/*" francisco.tenniscli.Main
+  ```
+* **Windows (PowerShell or CMD):**
+  ```cmd
+  java -cp "bin;lib/*" francisco.tenniscli.Main
+  ```
